@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 2D Orchestration Framework - Mockup</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+
+        
+
+
+        <!-- Main Canvas -->
+        <div class="main-content">
+            <div class="canvas-container">
+                <!-- AI Neural Background -->
+                <svg class="neural-background" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Larger, smoother gradients with more stops -->
+                        <radialGradient id="neural1" cx="20%" cy="15%" r="80%">
+                            <stop offset="0%" stop-color="#8e24aa" stop-opacity="0.1"/>
+                            <stop offset="25%" stop-color="#7b1fa2" stop-opacity="0.9"/>
+                            <stop offset="50%" stop-color="#673ab7" stop-opacity="0.05"/>
+                            <stop offset="75%" stop-color="#512da8" stop-opacity="0.02"/>
+                            <stop offset="100%" stop-color="#3f51b5" stop-opacity="0"/>
+                        </radialGradient>
+                        
+                        <radialGradient id="neural2" cx="80%" cy="40%" r="90%">
+                            <stop offset="0%" stop-color="#9c27b0" stop-opacity="0.1"/>
+                            <stop offset="20%" stop-color="#8e24aa" stop-opacity="0.08"/>
+                            <stop offset="45%" stop-color="#7b1fa2" stop-opacity="0.05"/>
+                            <stop offset="70%" stop-color="#673ab7" stop-opacity="0.02"/>
+                            <stop offset="100%" stop-color="#512da8" stop-opacity="0"/>
+                        </radialGradient>
+                        
+                        <radialGradient id="neural3" cx="35%" cy="85%" r="75%">
+                            <stop offset="0%" stop-color="#ab47bc" stop-opacity="0.1"/>
+                            <stop offset="30%" stop-color="#9c27b0" stop-opacity="0.05"/>
+                            <stop offset="55%" stop-color="#8e24aa" stop-opacity="0.02"/>
+                            <stop offset="80%" stop-color="#7b1fa2" stop-opacity="0.1"/>
+                            <stop offset="100%" stop-color="#673ab7" stop-opacity="0"/>
+                        </radialGradient>
+                        
+                        <!-- Additional ambient layers -->
+                        <radialGradient id="neural4" cx="60%" cy="20%" r="100%">
+                            <stop offset="0%" stop-color="#673ab7" stop-opacity="0.05"/>
+                            <stop offset="40%" stop-color="#512da8" stop-opacity="0.02"/>
+                            <stop offset="80%" stop-color="#3f51b5" stop-opacity="0.01"/>
+                            <stop offset="100%" stop-color="#303f9f" stop-opacity="0"/>
+                        </radialGradient>
+                        
+                        <radialGradient id="neural5" cx="10%" cy="70%" r="85%">
+                            <stop offset="0%" stop-color="#ba68c8" stop-opacity="0.1"/>
+                            <stop offset="35%" stop-color="#ab47bc" stop-opacity="0.05"/>
+                            <stop offset="65%" stop-color="#9c27b0" stop-opacity="0.02"/>
+                            <stop offset="100%" stop-color="#8e24aa" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    
+                    <!-- Large organic neural fields -->
+                    <circle cx="20" cy="15" r="60" fill="url(#neural1)"/>
+                    <circle cx="80" cy="40" r="70" fill="url(#neural2)"/>
+                    <circle cx="35" cy="85" r="55" fill="url(#neural3)"/>
+                    <circle cx="60" cy="20" r="80" fill="url(#neural4)"/>
+                    <circle cx="10" cy="70" r="65" fill="url(#neural5)"/>
+                </svg>
+
+                <div class="canvas" id="canvas">
+                    <!-- Connections SVG -->
+                    <svg class="connections-svg" id="connections">
+                        <!-- Example connections will be drawn here -->
+                    </svg>
+
+                    <!-- Example workflow nodes -->
+                    <div class="flow-node input" style="left: 100px; top: 570px;" data-node-id="1">
+                        <div class="node-header">
+                            <div class="node-tag input">INPUT</div>
+                            <div class="node-title">Customer Data CSV</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Load customer data from CSV file</div>
+                            <div class="node-config">File: customers.csv (1,250 rows)</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node processing" style="left: 350px; top: 550px;" data-node-id="2">
+                        <div class="node-header">
+                            <div class="node-tag dev">DEV</div>
+                            <div class="node-title">Loop Iterator</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Process each customer record</div>
+                            <div class="node-config">Batch size: 10, Parallel: 5</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node ai" style="left: 600px; top: 520px;" data-node-id="3">
+                        <div class="node-header">
+                            <div class="node-tag ai">AI</div>
+                            <div class="node-title">Sentiment Analysis</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Analyze customer feedback sentiment</div>
+                            <div class="node-config">Model: claude-3-haiku, Temp: 0.3</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node ai" style="left: 600px; top: 650px;" data-node-id="4">
+                        <div class="node-header">
+                            <div class="node-tag ai">AI</div>
+                            <div class="node-title">Personalized Response</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Generate personalized response</div>
+                            <div class="node-config">Model: gpt-4, Temp: 0.7</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node processing" style="left: 850px; top: 585px;" data-node-id="5">
+                        <div class="node-header">
+                            <div class="node-tag dev">DEV</div>
+                            <div class="node-title">Results Aggregator</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Combine sentiment and responses</div>
+                            <div class="node-config">Merge strategy: Sequential</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node output" style="left: 1100px; top: 570px;" data-node-id="6">
+                        <div class="node-header">
+                            <div class="node-tag output">OUTPUT</div>
+                            <div class="node-title">Export Results</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Save enriched customer data</div>
+                            <div class="node-config">Format: JSON, Email notifications</div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- Top Center Tabs -->
+        <div class="top-center-tabs" onmouseleave="closeShelfDelayed()">
+            <div class="tab-buttons">
+                <button class="tab-btn" onmouseenter="showTab('project')" data-tab="project">
+                    <span class="material-icons">folder</span>
+                    <span>Project</span>
+                </button>
+                <button class="tab-btn" onmouseenter="showTab('variables')" data-tab="variables">
+                    <span class="material-icons">tune</span>
+                    <span>Variables</span>
+                </button>
+                <button class="tab-btn" onmouseenter="showTab('nodes')" data-tab="nodes">
+                    <span class="material-icons">add_circle</span>
+                    <span>Add Nodes</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Shelf Panel -->
+        <div class="center-shelf" id="centerShelf" onmouseenter="keepShelfOpen()" onmouseleave="closeShelfDelayed()">
+            <!-- Project Content -->
+            <div class="shelf-content project-content" id="projectContent">
+                <div class="shelf-header">
+                    <h3>Customer Data Processing Pipeline</h3>
+                </div>
+                <div class="shelf-body">
+                    <div class="shelf-columns">
+                        <!-- Workflow Actions -->
+                        <div class="action-group workflow-actions">
+                            <div class="action-group-label">Workflow</div>
+                            <div class="action-buttons">
+                                <button class="project-action-btn run-btn">
+                                    <span class="material-icons">play_arrow</span>
+                                    <span>Run</span>
+                                </button>
+                                <button class="project-action-btn save-btn">
+                                    <span class="material-icons">save</span>
+                                    <span>Save</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Actions -->
+                        <div class="action-group secondary-actions">
+                            <div class="action-group-label">Manage</div>
+                            <div class="action-buttons">
+                                <button class="project-action-btn export-btn">
+                                    <span class="material-icons">share</span>
+                                    <span>Export</span>
+                                </button>
+                                <button class="project-action-btn config-btn">
+                                    <span class="material-icons">tune</span>
+                                    <span>Configure</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Variables Content -->
+            <div class="shelf-content variables-content" id="variablesContent">
+                <div class="shelf-header">
+                    <h3>Variables</h3>
+                </div>
+                <div class="shelf-body">
+                    <div class="variables-grid">
+                        <!-- Runtime Section -->
+                        <div class="variable-section" data-section="runtime">
+                            <div class="section-header" onclick="toggleVariableSection('runtime')">
+                                <span class="material-icons">play_arrow</span>
+                                <span>Runtime</span>
+                                <span class="material-icons expand-icon">expand_more</span>
+                            </div>
+                            <div class="section-content">
+                                <div class="variable-item">
+                                    <span class="variable-name">execution_time</span>
+                                    <span class="variable-value">00:03:42</span>
+                                </div>
+                                <div class="variable-item">
+                                    <span class="variable-name">throughput</span>
+                                    <span class="variable-value">85.3 req/s</span>
+                                </div>
+                                <div class="variable-item">
+                                    <span class="variable-name">memory_usage</span>
+                                    <span class="variable-value">45.2 MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workflow Section -->
+                        <div class="variable-section" data-section="workflow">
+                            <div class="section-header" onclick="toggleVariableSection('workflow')">
+                                <span class="material-icons">schema</span>
+                                <span>Workflow</span>
+                                <span class="material-icons expand-icon">expand_more</span>
+                            </div>
+                            <div class="section-content">
+                                <div class="variable-item">
+                                    <span class="variable-name">nodes_count</span>
+                                    <span class="variable-value">6</span>
+                                </div>
+                                <div class="variable-item">
+                                    <span class="variable-name">connections</span>
+                                    <span class="variable-value">8</span>
+                                </div>
+                                <div class="variable-item">
+                                    <span class="variable-name">last_run</span>
+                                    <span class="variable-value">2 min ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Environment Section -->
+                        <div class="variable-section" data-section="environment">
+                            <div class="section-header" onclick="toggleVariableSection('environment')">
+                                <span class="material-icons">public</span>
+                                <span>Environment</span>
+                                <span class="material-icons expand-icon">expand_more</span>
+                            </div>
+                            <div class="section-content">
+                                <div class="variable-item env-lock-wrapper">
+                                    <span class="variable-name">api_key</span>
+                                    <span class="variable-value">••••••••</span>
+                                    <button class="unlock-btn" onclick="toggleLock(this)">
+                                        <span class="material-icons">lock</span>
+                                    </button>
+                                </div>
+                                <div class="variable-item">
+                                    <span class="variable-name">environment</span>
+                                    <span class="variable-value">production</span>
+                                </div>
+                                <div class="variable-item">
+                                    <span class="variable-name">region</span>
+                                    <span class="variable-value">us-east-1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Nodes Content -->
+            <div class="shelf-content nodes-content" id="nodesContent">
+                <div class="shelf-header">
+                    <h3>Add Nodes</h3>
+                </div>
+                <div class="shelf-body">
+                    <div class="nodes-grid">
+                        <!-- Sources Category -->
+                        <div class="inventory-category">
+                            <div class="category-title">
+                                <span class="material-icons">input</span>
+                                <span>Sources</span>
+                            </div>
+                            <div class="inventory-items">
+                                <div class="inventory-node-item" draggable="true" data-type="file-input">
+                                    <div class="item-icon">
+                                        <span class="material-icons">description</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">File Input</div>
+                                        <div class="item-description">Read from files</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="api-input">
+                                    <div class="item-icon">
+                                        <span class="material-icons">cloud</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">API Input</div>
+                                        <div class="item-description">Fetch from APIs</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="database-input">
+                                    <div class="item-icon">
+                                        <span class="material-icons">storage</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Database Input</div>
+                                        <div class="item-description">Query databases</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="csv-input">
+                                    <div class="item-icon">
+                                        <span class="material-icons">table_chart</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">CSV Input</div>
+                                        <div class="item-description">Parse CSV files</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Tools Category -->
+                        <div class="inventory-category">
+                            <div class="category-title">
+                                <span class="material-icons">smart_toy</span>
+                                <span>AI Tools</span>
+                            </div>
+                            <div class="inventory-items">
+                                <div class="inventory-node-item" draggable="true" data-type="llm-request">
+                                    <div class="item-icon">
+                                        <span class="material-icons">psychology</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">LLM Request</div>
+                                        <div class="item-description">AI text generation</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="text-analysis">
+                                    <div class="item-icon">
+                                        <span class="material-icons">analytics</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Text Analysis</div>
+                                        <div class="item-description">Analyze sentiment</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="image-generation">
+                                    <div class="item-icon">
+                                        <span class="material-icons">image</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Image Generation</div>
+                                        <div class="item-description">Create images</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="embedding">
+                                    <div class="item-icon">
+                                        <span class="material-icons">scatter_plot</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Embedding</div>
+                                        <div class="item-description">Vector embeddings</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Operations Category -->
+                        <div class="inventory-category">
+                            <div class="category-title">
+                                <span class="material-icons">settings</span>
+                                <span>Operations</span>
+                            </div>
+                            <div class="inventory-items">
+                                <div class="inventory-node-item" draggable="true" data-type="loop-iterator">
+                                    <div class="item-icon">
+                                        <span class="material-icons">sync</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Loop Iterator</div>
+                                        <div class="item-description">Process in batches</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="data-transform">
+                                    <div class="item-icon">
+                                        <span class="material-icons">transform</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Data Transform</div>
+                                        <div class="item-description">Modify data structure</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="conditional">
+                                    <div class="item-icon">
+                                        <span class="material-icons">call_split</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Conditional</div>
+                                        <div class="item-description">If/then logic</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="filter">
+                                    <div class="item-icon">
+                                        <span class="material-icons">filter_list</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Filter</div>
+                                        <div class="item-description">Filter data</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Outputs Category -->
+                        <div class="inventory-category">
+                            <div class="category-title">
+                                <span class="material-icons">output</span>
+                                <span>Outputs</span>
+                            </div>
+                            <div class="inventory-items">
+                                <div class="inventory-node-item" draggable="true" data-type="file-output">
+                                    <div class="item-icon">
+                                        <span class="material-icons">save</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">File Output</div>
+                                        <div class="item-description">Save to files</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="api-output">
+                                    <div class="item-icon">
+                                        <span class="material-icons">send</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">API Output</div>
+                                        <div class="item-description">Send to endpoint</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="dashboard">
+                                    <div class="item-icon">
+                                        <span class="material-icons">dashboard</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Dashboard</div>
+                                        <div class="item-description">Visualize results</div>
+                                    </div>
+                                </div>
+                                <div class="inventory-node-item" draggable="true" data-type="email-output">
+                                    <div class="item-icon">
+                                        <span class="material-icons">email</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <div class="item-name">Email Output</div>
+                                        <div class="item-description">Send notifications</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Panel - Bottom Left -->
+        <div class="status-ui-panel">
+            <div class="status-indicator">
+                <div class="status-dot running"></div>
+                <span>Ready to Run</span>
+            </div>
+            <div class="project-stats">
+                <span class="stat-item">6 nodes</span>
+                <span class="stat-divider">•</span>
+                <span class="stat-item">Last saved 2m ago</span>
+            </div>
+        </div>
+
+        <!-- Top Right Controls -->
+        <div class="top-right-controls">
+            <!-- Mode Selection Panel -->
+            <div class="mode-selection-panel">
+                <div class="mode-options" id="modeOptions">
+                    <button class="mode-btn active" data-mode="smart">Smart</button>
+                    <button class="mode-btn" data-mode="advanced">Advanced</button>
+                    <button class="mode-btn" data-mode="expert">Expert</button>
+                </div>
+            </div>
+            
+            
+        </div>
+
+
+
+        <!-- AI Suggestions - Above Chat -->
+        <div class="ai-suggestions">
+            <span>💡 Try: "add error handling to nodes" • "optimize workflow performance" • "export to different formats"</span>
+        </div>
+
+        <!-- Simplified Chat Input - Bottom Center -->
+        <div class="floating-chat-input">
+            <div class="chat-input-wrapper">
+                <textarea class="chat-input glass-direct" placeholder="Tell me how to improve this workflow..." rows="3"></textarea>
+                <button class="chat-send-btn">
+                    <span class="material-icons">send</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Changes History Items - Clean -->
+        <div class="changes-history" id="changesHistory">
+            <div class="change-item">
+                <span class="change-text">"increase dot pattern visibility"</span>
+                <span class="change-status completed">Applied</span>
+                <button class="revert-btn" onclick="revertChange('bg-dots')">
+                    <span class="material-icons">undo</span>
+                </button>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">Enhanced background patterns</span>
+                <span class="change-status completed">Auto-applied</span>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">"make chat always glass effect"</span>
+                <span class="change-status completed">Applied</span>
+                <button class="revert-btn" onclick="revertChange('chat-glass')">
+                    <span class="material-icons">undo</span>
+                </button>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">Updated glass material system</span>
+                <span class="change-status completed">Auto-applied</span>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">"switch variables and mode positions"</span>
+                <span class="change-status completed">Applied</span>
+                <button class="revert-btn" onclick="revertChange('ui-switch')">
+                    <span class="material-icons">undo</span>
+                </button>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">Reorganized UI layout structure</span>
+                <span class="change-status completed">Auto-applied</span>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">"replace dots with node tags"</span>
+                <span class="change-status completed">Applied</span>
+                <button class="revert-btn" onclick="revertChange('node-tags')">
+                    <span class="material-icons">undo</span>
+                </button>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">Added INPUT, AI, DEV, OUTPUT tags</span>
+                <span class="change-status completed">Auto-applied</span>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">"animate chat input border"</span>
+                <span class="change-status completed">Applied</span>
+                <button class="revert-btn" onclick="revertChange('chat-border')">
+                    <span class="material-icons">undo</span>
+                </button>
+            </div>
+            
+            <div class="change-item">
+                <span class="change-text">Implemented gradient border animation</span>
+                <span class="change-status completed">Auto-applied</span>
+            </div>
+        </div>
+
+
+
+
+            </div>
+        </div>
+
+        <!-- Node Properties Popup -->
+        <div class="node-properties-popup" id="nodePropertiesPopup" style="display: none;">
+            <div class="popup-header">
+                <div class="popup-title">
+                    <span class="material-icons">tune</span>
+                    Node Properties
+                </div>
+                <button class="btn-icon popup-close" onclick="closeNodeProperties()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="popup-content">
+                <div class="form-group">
+                    <label class="form-label">Node Name</label>
+                    <input type="text" class="form-input" value="Loop Iterator" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input type="text" class="form-input" value="Process each customer record in parallel" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Batch Size</label>
+                    <input type="number" class="form-input" value="10" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Parallel Instances</label>
+                    <input type="number" class="form-input" value="5" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Error Handling</label>
+                    <select class="form-select">
+                        <option>Continue on Error</option>
+                        <option>Stop on Error</option>
+                        <option>Retry 3 times</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JavaScript Files -->
+    <script src="canvas.js"></script>
+    <script src="nodes.js"></script>
+    <script src="workflow.js"></script>
+    <script src="navigation.js"></script>
+    <script src="connections.js"></script>
+    <script src="searchable-nodes.js"></script>
+    <script src="main.js"></script>
+    
+    <script>
+        // All JavaScript functionality moved to external files
+        
+
+        // Tab system hover functionality
+        let closeTimer;
+        
+        function showTab(tabName) {
+            // Clear any pending close timer
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Show shelf and update content
+            const shelf = document.getElementById('centerShelf');
+            shelf.classList.add('open');
+            
+            // Update content
+            document.querySelectorAll('.shelf-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            const activeContent = document.getElementById(tabName + 'Content');
+            if (activeContent) {
+                activeContent.classList.add('active');
+            }
+        }
+        
+        function closeShelf() {
+            const shelf = document.getElementById('centerShelf');
+            shelf.classList.remove('open');
+            
+            // Remove active state from tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+        
+        function closeShelfDelayed() {
+            // Add a small delay before closing to prevent flicker
+            closeTimer = setTimeout(() => {
+                closeShelf();
+            }, 150);
+        }
+        
+        function keepShelfOpen() {
+            // Clear any pending close timer when hovering shelf
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+        }
+        
+        // Initialize drag and drop for inventory items
+        function initializeInventoryDragDrop() {
+            const inventoryItems = document.querySelectorAll('.inventory-node-item');
+            const canvas = document.getElementById('canvas');
+            
+            inventoryItems.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.dataset.type);
+                    this.classList.add('dragging');
+                });
+                
+                item.addEventListener('dragend', function(e) {
+                    this.classList.remove('dragging');
+                });
+            });
+            
+            canvas.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+            
+            canvas.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const nodeType = e.dataTransfer.getData('text/plain');
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                console.log(`Dropped ${nodeType} at position (${x}, ${y})`);
+                // Here you would create a new node on the canvas
+                createNodeOnCanvas(nodeType, x, y);
+            });
+        }
+        
+        // Create node on canvas at position
+        function createNodeOnCanvas(nodeType, x, y) {
+            // This would create a new node element and add it to the canvas
+            console.log(`Creating ${nodeType} node at ${x}, ${y}`);
+            // Implementation would go here
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeInventoryDragDrop();
+        });
+        
+        // Revert changes functionality
+        function revertChange(changeId) {
+            console.log(`Reverting change: ${changeId}`);
+            
+            // Find the change item and mark as reverted
+            const changeItem = event.target.closest('.change-item');
+            const status = changeItem.querySelector('.change-status');
+            const revertBtn = changeItem.querySelector('.revert-btn');
+            
+            if (status.textContent === 'Applied') {
+                status.textContent = 'Reverted';
+                status.className = 'change-status reverted';
+                revertBtn.innerHTML = '<span class="material-icons">redo</span>';
+                revertBtn.onclick = () => reapplyChange(changeId);
+                
+                // Visual feedback
+                changeItem.style.opacity = '0.6';
+                changeItem.style.filter = 'grayscale(50%)';
+                
+                // Here you would implement actual revert logic for each change
+                switch(changeId) {
+                    case 'bg-dots':
+                        // Revert background dot pattern changes
+                        break;
+                    case 'chat-glass':
+                        // Revert chat glass effects
+                        break;
+                    case 'ui-switch':
+                        // Revert UI position changes
+                        break;
+                    case 'node-tags':
+                        // Revert node tag changes
+                        break;
+                    case 'dropups':
+                        // Revert dropdown to drop-up changes
+                        break;
+                    case 'chat-border':
+                        // Revert chat border animation
+                        break;
+                }
+            }
+        }
+        
+        function reapplyChange(changeId) {
+            console.log(`Reapplying change: ${changeId}`);
+            
+            const changeItem = event.target.closest('.change-item');
+            const status = changeItem.querySelector('.change-status');
+            const revertBtn = changeItem.querySelector('.revert-btn');
+            
+            status.textContent = 'Applied';
+            status.className = 'change-status completed';
+            revertBtn.innerHTML = '<span class="material-icons">undo</span>';
+            revertBtn.onclick = () => revertChange(changeId);
+            
+            // Remove visual feedback
+            changeItem.style.opacity = '1';
+            changeItem.style.filter = 'none';
+            
+            // Here you would implement reapply logic for each change
+        }
+    </script>
+</body>
+</html> 

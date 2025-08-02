@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 2D Orchestration Framework - Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #2d2d2d;
+            border-bottom: 1px solid #444;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .header-controls {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            background: #4CAF50;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn.secondary {
+            background: #666;
+        }
+
+        .btn.secondary:hover {
+            background: #777;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #2d2d2d;
+            border-right: 1px solid #444;
+            margin-top: 60px;
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            padding: 20px;
+            border-bottom: 1px solid #444;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .node-palette {
+            display: grid;
+            gap: 8px;
+        }
+
+        .node-template {
+            padding: 12px;
+            background: #3d3d3d;
+            border-radius: 6px;
+            cursor: grab;
+            transition: all 0.2s;
+            border-left: 4px solid;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .node-template:hover {
+            background: #4d4d4d;
+            transform: translateX(5px);
+        }
+
+        .node-template.input { border-left-color: #2196F3; }
+        .node-template.processing { border-left-color: #FF9800; }
+        .node-template.ai { border-left-color: #9C27B0; }
+        .node-template.output { border-left-color: #4CAF50; }
+
+        .node-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .node-template.input .node-icon { background: #2196F3; }
+        .node-template.processing .node-icon { background: #FF9800; }
+        .node-template.ai .node-icon { background: #9C27B0; }
+        .node-template.output .node-icon { background: #4CAF50; }
+
+        /* Main Canvas */
+        .main-content {
+            flex: 1;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background: 
+                radial-gradient(circle at 20px 20px, #333 1px, transparent 1px),
+                linear-gradient(45deg, #1a1a1a 0%, #1f1f1f 100%);
+            background-size: 40px 40px;
+        }
+
+        .canvas {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: grab;
+        }
+
+        .canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Nodes */
+        .flow-node {
+            position: absolute;
+            min-width: 160px;
+            background: #3d3d3d;
+            border-radius: 8px;
+            border: 2px solid;
+            cursor: move;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .flow-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .flow-node.selected {
+            border-color: #4CAF50 !important;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+        }
+
+        .flow-node.input { border-color: #2196F3; }
+        .flow-node.processing { border-color: #FF9800; }
+        .flow-node.ai { border-color: #9C27B0; }
+        .flow-node.output { border-color: #4CAF50; }
+
+        .node-header {
+            padding: 12px;
+            border-bottom: 1px solid #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .node-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #666;
+        }
+
+        .node-status.running {
+            background: #FF9800;
+            animation: pulse 1.5s infinite;
+        }
+
+        .node-status.complete {
+            background: #4CAF50;
+        }
+
+        .node-status.error {
+            background: #f44336;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .node-title {
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .node-body {
+            padding: 12px;
+        }
+
+        .node-description {
+            font-size: 11px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .node-config {
+            font-size: 10px;
+            color: #888;
+        }
+
+        /* Connection Points */
+        .connection-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #666;
+            border: 2px solid #3d3d3d;
+            cursor: crosshair;
+            z-index: 10;
+        }
+
+        .connection-point:hover {
+            background: #4CAF50;
+            transform: scale(1.2);
+        }
+
+        .connection-point.input {
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .connection-point.output {
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Connections */
+        .connections-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            stroke: #4CAF50;
+            stroke-width: 2;
+            fill: none;
+            filter: drop-shadow(0 0 3px rgba(76, 175, 80, 0.5));
+        }
+
+        .connection-line.data-flow {
+            stroke-dasharray: 5,5;
+            animation: flow 2s linear infinite;
+        }
+
+        @keyframes flow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 10; }
+        }
+
+        /* Properties Panel */
+        .properties-panel {
+            width: 320px;
+            background: #2d2d2d;
+            border-left: 1px solid #444;
+            margin-top: 60px;
+            overflow-y: auto;
+        }
+
+        .panel-section {
+            padding: 20px;
+            border-bottom: 1px solid #444;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 8px;
+            background: #1a1a1a;
+            border: 1px solid #555;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .variable-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: #3d3d3d;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+
+        .variable-name {
+            color: #4CAF50;
+        }
+
+        .variable-value {
+            color: #aaa;
+            font-family: monospace;
+        }
+
+        /* Execution Panel */
+        .execution-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            background: #3d3d3d;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Minimap */
+        .minimap {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 120px;
+            background: rgba(45, 45, 45, 0.9);
+            border: 1px solid #555;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+        }
+
+        .minimap-viewport {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a1a1a 0%, #1f1f1f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .minimap-node {
+            position: absolute;
+            width: 12px;
+            height: 8px;
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 250px;
+            }
+            
+            .properties-panel {
+                width: 280px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🤖 AI Orchestration Framework</div>
+            <div class="header-controls">
+                <button class="btn secondary">Save</button>
+                <button class="btn secondary">Share</button>
+                <button class="btn" onclick="runWorkflow()">▶ Run Workflow</button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">📥 Input Nodes</div>
+                <div class="node-palette">
+                    <div class="node-template input" draggable="true" data-type="file-input">
+                        <div class="node-icon">📄</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">File Input</div>
+                            <div style="font-size: 10px; color: #aaa;">JSON, CSV, XML files</div>
+                        </div>
+                    </div>
+                    <div class="node-template input" draggable="true" data-type="api-input">
+                        <div class="node-icon">🌐</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">API Input</div>
+                            <div style="font-size: 10px; color: #aaa;">REST/GraphQL endpoints</div>
+                        </div>
+                    </div>
+                    <div class="node-template input" draggable="true" data-type="manual-input">
+                        <div class="node-icon">✏️</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Manual Input</div>
+                            <div style="font-size: 10px; color: #aaa;">User data entry</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">🧠 AI Nodes</div>
+                <div class="node-palette">
+                    <div class="node-template ai" draggable="true" data-type="llm-request">
+                        <div class="node-icon">🤖</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">LLM Request</div>
+                            <div style="font-size: 10px; color: #aaa;">OpenAI, Claude, etc.</div>
+                        </div>
+                    </div>
+                    <div class="node-template ai" draggable="true" data-type="text-analysis">
+                        <div class="node-icon">📊</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Text Analysis</div>
+                            <div style="font-size: 10px; color: #aaa;">Sentiment, entities</div>
+                        </div>
+                    </div>
+                    <div class="node-template ai" draggable="true" data-type="image-gen">
+                        <div class="node-icon">🎨</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Image Generation</div>
+                            <div style="font-size: 10px; color: #aaa;">DALL-E, Midjourney</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">⚙️ Processing Nodes</div>
+                <div class="node-palette">
+                    <div class="node-template processing" draggable="true" data-type="loop-iterator">
+                        <div class="node-icon">🔄</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Loop Iterator</div>
+                            <div style="font-size: 10px; color: #aaa;">Process arrays</div>
+                        </div>
+                    </div>
+                    <div class="node-template processing" draggable="true" data-type="data-transform">
+                        <div class="node-icon">🔄</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Data Transform</div>
+                            <div style="font-size: 10px; color: #aaa;">Map, filter, transform</div>
+                        </div>
+                    </div>
+                    <div class="node-template processing" draggable="true" data-type="aggregator">
+                        <div class="node-icon">📊</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Aggregator</div>
+                            <div style="font-size: 10px; color: #aaa;">Merge results</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">📤 Output Nodes</div>
+                <div class="node-palette">
+                    <div class="node-template output" draggable="true" data-type="file-output">
+                        <div class="node-icon">💾</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">File Output</div>
+                            <div style="font-size: 10px; color: #aaa;">Save to files</div>
+                        </div>
+                    </div>
+                    <div class="node-template output" draggable="true" data-type="api-output">
+                        <div class="node-icon">📡</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">API Output</div>
+                            <div style="font-size: 10px; color: #aaa;">Send to endpoints</div>
+                        </div>
+                    </div>
+                    <div class="node-template output" draggable="true" data-type="dashboard">
+                        <div class="node-icon">📈</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">Dashboard</div>
+                            <div style="font-size: 10px; color: #aaa;">Visualize results</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas -->
+        <div class="main-content">
+            <div class="canvas-container">
+                <div class="canvas" id="canvas">
+                    <!-- Connections SVG -->
+                    <svg class="connections-svg" id="connections">
+                        <!-- Example connections will be drawn here -->
+                    </svg>
+
+                    <!-- Example workflow nodes -->
+                    <div class="flow-node input" style="left: 100px; top: 100px;" data-node-id="1">
+                        <div class="connection-point output"></div>
+                        <div class="node-header">
+                            <div class="node-status complete"></div>
+                            <div class="node-title">Customer Data CSV</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Load customer data from CSV file</div>
+                            <div class="node-config">File: customers.csv (1,250 rows)</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node processing" style="left: 350px; top: 80px;" data-node-id="2">
+                        <div class="connection-point input"></div>
+                        <div class="connection-point output"></div>
+                        <div class="node-header">
+                            <div class="node-status running"></div>
+                            <div class="node-title">Loop Iterator</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Process each customer record</div>
+                            <div class="node-config">Batch size: 10, Parallel: 5</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node ai" style="left: 600px; top: 50px;" data-node-id="3">
+                        <div class="connection-point input"></div>
+                        <div class="connection-point output"></div>
+                        <div class="node-header">
+                            <div class="node-status running"></div>
+                            <div class="node-title">Sentiment Analysis</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Analyze customer feedback sentiment</div>
+                            <div class="node-config">Model: claude-3-haiku, Temp: 0.3</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node ai" style="left: 600px; top: 180px;" data-node-id="4">
+                        <div class="connection-point input"></div>
+                        <div class="connection-point output"></div>
+                        <div class="node-header">
+                            <div class="node-status"></div>
+                            <div class="node-title">Personalized Response</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Generate personalized response</div>
+                            <div class="node-config">Model: gpt-4, Temp: 0.7</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node processing" style="left: 850px; top: 115px;" data-node-id="5">
+                        <div class="connection-point input"></div>
+                        <div class="connection-point output"></div>
+                        <div class="node-header">
+                            <div class="node-status"></div>
+                            <div class="node-title">Results Aggregator</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Combine sentiment and responses</div>
+                            <div class="node-config">Merge strategy: Sequential</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-node output" style="left: 1100px; top: 100px;" data-node-id="6">
+                        <div class="connection-point input"></div>
+                        <div class="node-header">
+                            <div class="node-status"></div>
+                            <div class="node-title">Export Results</div>
+                        </div>
+                        <div class="node-body">
+                            <div class="node-description">Save enriched customer data</div>
+                            <div class="node-config">Format: JSON, Email notifications</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimap -->
+                <div class="minimap">
+                    <div class="minimap-viewport">
+                        <div class="minimap-node input" style="left: 10px; top: 15px; background: #2196F3;"></div>
+                        <div class="minimap-node processing" style="left: 40px; top: 12px; background: #FF9800;"></div>
+                        <div class="minimap-node ai" style="left: 70px; top: 8px; background: #9C27B0;"></div>
+                        <div class="minimap-node ai" style="left: 70px; top: 25px; background: #9C27B0;"></div>
+                        <div class="minimap-node processing" style="left: 100px; top: 16px; background: #FF9800;"></div>
+                        <div class="minimap-node output" style="left: 130px; top: 15px; background: #4CAF50;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Properties Panel -->
+        <div class="properties-panel">
+            <div class="panel-section">
+                <div class="panel-title">🎯 Node Properties</div>
+                <div class="form-group">
+                    <label class="form-label">Node Name</label>
+                    <input type="text" class="form-input" value="Loop Iterator" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input type="text" class="form-input" value="Process each customer record in parallel" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Batch Size</label>
+                    <input type="number" class="form-input" value="10" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Parallel Instances</label>
+                    <input type="number" class="form-input" value="5" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Error Handling</label>
+                    <select class="form-select">
+                        <option>Continue on Error</option>
+                        <option>Stop on Error</option>
+                        <option>Retry 3 times</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">🔧 Variables</div>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-size: 12px; color: #aaa; margin-bottom: 8px;">Global Variables</div>
+                    <div class="variable-item">
+                        <span class="variable-name">OPENAI_API_KEY</span>
+                        <span class="variable-value">sk-***</span>
+                    </div>
+                    <div class="variable-item">
+                        <span class="variable-name">BATCH_SIZE</span>
+                        <span class="variable-value">10</span>
+                    </div>
+                    <div class="variable-item">
+                        <span class="variable-name">MAX_PARALLEL</span>
+                        <span class="variable-value">5</span>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size: 12px; color: #aaa; margin-bottom: 8px;">Instance Variables</div>
+                    <div class="variable-item">
+                        <span class="variable-name">current_batch</span>
+                        <span class="variable-value">3/125</span>
+                    </div>
+                    <div class="variable-item">
+                        <span class="variable-name">processed_count</span>
+                        <span class="variable-value">287</span>
+                    </div>
+                    <div class="variable-item">
+                        <span class="variable-name">error_count</span>
+                        <span class="variable-value">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">📊 Execution Status</div>
+                <div class="execution-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">287</div>
+                        <div class="stat-label">Processed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">963</div>
+                        <div class="stat-label">Remaining</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 23%;"></div>
+                </div>
+                <div style="font-size: 11px; color: #aaa; margin-bottom: 10px;">
+                    Progress: 287/1,250 items (23%)
+                </div>
+                <div style="font-size: 11px; color: #aaa;">
+                    ⏱️ Elapsed: 2m 34s<br>
+                    🔄 Rate: 1.9 items/sec<br>
+                    ⏰ ETA: 8m 12s
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize connections
+        function drawConnections() {
+            const svg = document.getElementById('connections');
+            const connections = [
+                { from: 1, to: 2 },
+                { from: 2, to: 3 },
+                { from: 2, to: 4 },
+                { from: 3, to: 5 },
+                { from: 4, to: 5 },
+                { from: 5, to: 6 }
+            ];
+
+            connections.forEach(conn => {
+                const fromNode = document.querySelector(`[data-node-id="${conn.from}"]`);
+                const toNode = document.querySelector(`[data-node-id="${conn.to}"]`);
+                
+                if (fromNode && toNode) {
+                    const fromRect = fromNode.getBoundingClientRect();
+                    const toRect = toNode.getBoundingClientRect();
+                    const canvasRect = document.getElementById('canvas').getBoundingClientRect();
+                    
+                    const x1 = fromRect.right - canvasRect.left;
+                    const y1 = fromRect.top + fromRect.height / 2 - canvasRect.top;
+                    const x2 = toRect.left - canvasRect.left;
+                    const y2 = toRect.top + toRect.height / 2 - canvasRect.top;
+                    
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    const dx = x2 - x1;
+                    const dy = y2 - y1;
+                    const dr = Math.sqrt(dx * dx + dy * dy);
+                    const sweep = dy > 0 ? 1 : 0;
+                    
+                    // Create curved path
+                    const midX = (x1 + x2) / 2;
+                    const d = `M ${x1} ${y1} Q ${midX} ${y1} ${x2} ${y2}`;
+                    
+                    path.setAttribute('d', d);
+                    path.setAttribute('class', 'connection-line data-flow');
+                    svg.appendChild(path);
+                }
+            });
+        }
+
+        // Simulate workflow execution
+        function runWorkflow() {
+            const nodes = document.querySelectorAll('.flow-node');
+            const statuses = document.querySelectorAll('.node-status');
+            
+            // Reset all statuses
+            statuses.forEach(status => {
+                status.className = 'node-status';
+            });
+            
+            // Simulate execution sequence
+            setTimeout(() => statuses[0].classList.add('running'), 100);
+            setTimeout(() => {
+                statuses[0].classList.remove('running');
+                statuses[0].classList.add('complete');
+                statuses[1].classList.add('running');
+            }, 1000);
+            
+            setTimeout(() => {
+                statuses[1].classList.remove('running');
+                statuses[1].classList.add('complete');
+                statuses[2].classList.add('running');
+                statuses[3].classList.add('running');
+            }, 2000);
+            
+            setTimeout(() => {
+                statuses[2].classList.remove('running');
+                statuses[2].classList.add('complete');
+                statuses[3].classList.remove('running');
+                statuses[3].classList.add('complete');
+                statuses[4].classList.add('running');
+            }, 4000);
+            
+            setTimeout(() => {
+                statuses[4].classList.remove('running');
+                statuses[4].classList.add('complete');
+                statuses[5].classList.add('running');
+            }, 5000);
+            
+            setTimeout(() => {
+                statuses[5].classList.remove('running');
+                statuses[5].classList.add('complete');
+            }, 6000);
+            
+            // Update progress bar
+            const progressFill = document.querySelector('.progress-fill');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                progressFill.style.width = `${Math.min(progress, 100)}%`;
+                if (progress >= 100) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        }
+
+        // Add node selection functionality
+        document.querySelectorAll('.flow-node').forEach(node => {
+            node.addEventListener('click', function() {
+                document.querySelectorAll('.flow-node').forEach(n => n.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Initialize the interface
+        document.addEventListener('DOMContentLoaded', function() {
+            drawConnections();
+            
+            // Simulate some initial progress
+            document.querySelector('.progress-fill').style.width = '23%';
+        });
+
+        // Add drag and drop functionality for node templates
+        document.querySelectorAll('.node-template').forEach(template => {
+            template.addEventListener('dragstart', function(e) {
+                e.dataTransfer.setData('text/plain', this.dataset.type);
+            });
+        });
+
+        document.getElementById('canvas').addEventListener('dragover', function(e) {
+            e.preventDefault();
+        });
+
+        document.getElementById('canvas').addEventListener('drop', function(e) {
+            e.preventDefault();
+            const nodeType = e.dataTransfer.getData('text/plain');
+            console.log(`Dropped node type: ${nodeType} at (${e.offsetX}, ${e.offsetY})`);
+            // Here you would create a new node at the drop position
+        });
+    </script>
+</body>
+</html> 
